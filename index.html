@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Auxilium School | Education for Excellence</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&amp;family=Public+Sans:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#437000",
+                        "on-surface-variant": "#44474f",
+                        "primary": "#00173a",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#0b2c5a",
+                        "surface-bright": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#efc13e",
+                        "primary-fixed-dim": "#acc7fe",
+                        "on-secondary-fixed": "#0f2000",
+                        "on-tertiary-container": "#b88f00",
+                        "tertiary-fixed": "#ffdf94",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "surface-tint": "#445e8f",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c4c6d0",
+                        "background": "#f8f9fa",
+                        "outline": "#747780",
+                        "surface-container-high": "#e7e8e9",
+                        "secondary-container": "#b9f474",
+                        "on-primary-container": "#7a95c9",
+                        "on-primary-fixed-variant": "#2b4676",
+                        "inverse-primary": "#acc7fe",
+                        "secondary": "#3e6a00",
+                        "tertiary": "#211700",
+                        "surface-dim": "#d9dadb",
+                        "on-primary-fixed": "#001a40",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#3a2b00",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "surface": "#f8f9fa",
+                        "primary-fixed": "#d7e2ff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary-fixed-dim": "#9ed75b",
+                        "on-secondary-fixed-variant": "#2e4f00",
+                        "surface-container": "#edeeef",
+                        "on-surface": "#191c1d",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e1e3e4",
+                        "secondary-fixed": "#b9f474",
+                        "on-background": "#191c1d",
+                        "surface-container-highest": "#e1e3e4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1200px",
+                        "xl": "80px",
+                        "sm": "12px",
+                        "lg": "48px",
+                        "md": "24px",
+                        "base": "8px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Lexend"],
+                        "label-md": ["Public Sans"],
+                        "body-lg": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "headline-lg": ["Lexend"],
+                        "display-lg": ["Lexend"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(100%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        .geometric-bg {
+            background-image: linear-gradient(135deg, #0b2c5a 0%, #00173a 100%);
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        /* Custom hide scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Profile Carousel Animation */
+        @keyframes slide-profile {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .profile-track {
+            display: flex;
+            width: max-content;
+            animation: slide-profile 20s linear infinite;
+        }
+
+        .profile-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Zoom effect for center profile - using a simplified CSS approach */
+        .profile-card {
+            transition: transform 0.5s ease;
+        }
+
+        /* In a real implementation we'd use JS to add an 'active' class based on intersection observer, 
+           for this pure HTML/CSS demo we'll use a hover state to demonstrate the requested effect */
+        .profile-card:hover {
+            transform: scale(1.15);
+            z-index: 20;
+        }
+    </style>
+</head>
+
+<body class="bg-surface font-body-md text-on-surface">
+    <!-- Top Branding Header -->
+    <header class="bg-white border-b border-gray-100">
+        <div class="max-w-8xl flex flex-col md:flex-row items-center justify-between">
+            <div class="flex items-center gap-4">
+                <img src="assets/dbci-logo.jpg" alt="">
+            </div>
+        </div>
+    </header>
+    <!-- Navigation Bar --> 
+    <nav class="bg-primary-container sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-14">
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex gap-8">
+                    <a class="font-label-md text-white border-b-2 border-tertiary-fixed-dim pb-1 transition-all"
+                        href="#">Home</a>
+                    <div class="group relative">
+                        <a class="font-label-md text-on-primary-container hover:text-white transition-colors flex items-center gap-1"
+                            href="#">About Us <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span></a>
+                        <!-- About Us Submenu -->
+                        <div class="absolute left-0 top-full hidden group-hover:block bg-primary-container border-t-2 border-tertiary-fixed-dim shadow-lg rounded-b-lg min-w-max">
+                            <a href="#" class="block px-4 py-2 font-label-md text-on-primary-container hover:text-white transition-colors">Mission & Vision</a>
+                            <a href="#" class="block px-4 py-2 font-label-md text-on-primary-container hover:text-white transition-colors">Leadership Team</a>
+                            <a href="#" class="block px-4 py-2 font-label-md text-on-primary-container hover:text-white transition-colors">History</a>
+                            <a href="#" class="block px-4 py-2 font-label-md text-on-primary-container hover:text-white transition-colors">Facilities</a>
+                        </div>
+                    </div>
+                    <a class="font-label-md text-on-primary-container hover:text-white transition-colors flex items-center gap-1"
+                        href="#">Academics <span
+                            class="material-symbols-outlined text-sm">keyboard_arrow_down</span></a>
+                    <a class="font-label-md text-on-primary-container hover:text-white transition-colors flex items-center gap-1"
+                        href="#">Student <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span></a>
+                    <a class="font-label-md text-on-primary-container hover:text-white transition-colors flex items-center gap-1"
+                        href="#">Admissions <span
+                            class="material-symbols-outlined text-sm">keyboard_arrow_down</span></a>
+                    <a class="font-label-md text-on-primary-container hover:text-white transition-colors flex items-center gap-1"
+                        href="#">Contact</a>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="relative hidden sm:block">
+                        <input
+                            class="bg-white/10 border-none rounded-full px-4  text-xs text-white placeholder-white/60 focus:ring-1 focus:ring-tertiary-fixed-dim w-48"
+                            placeholder="Search..." type="text" />
+                        <span class="material-symbols-outlined absolute right-3 top-1 text-white text-lg">search</span>
+                    </div>
+                    <button
+                        class="bg-secondary text-on-secondary font-bold px-4 py-1.5 rounded-lg text-sm hover:bg-secondary-fixed-variant transition-colors">
+                        Student Portal
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <button class="lg:hidden text-white" onclick="toggleMobileMenu()">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden bg-primary-container border-t border-white/20 px-6 py-4">
+                <div class="space-y-4">
+                    <a class="block font-label-md text-white hover:text-tertiary-fixed-dim transition-colors"
+                        href="#">Home</a>
+                    <div class="space-y-2">
+                        <button onclick="toggleSubmenu()" class="w-full flex items-center justify-between font-label-md text-on-primary-container hover:text-white transition-colors">
+                            <span>About Us</span>
+                            <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+                        </button>
+                        <div id="aboutSubmenu" class="hidden pl-4 space-y-2 border-l-2 border-tertiary-fixed-dim">
+                            <a href="#" class="block font-label-md text-on-primary-container hover:text-white transition-colors">Mission & Vision</a>
+                            <a href="#" class="block font-label-md text-on-primary-container hover:text-white transition-colors">Leadership Team</a>
+                            <a href="#" class="block font-label-md text-on-primary-container hover:text-white transition-colors">History</a>
+                            <a href="#" class="block font-label-md text-on-primary-container hover:text-white transition-colors">Facilities</a>
+                        </div>
+                    </div>
+                    <a class="block font-label-md text-on-primary-container hover:text-white transition-colors"
+                        href="#">Academics</a>
+                    <a class="block font-label-md text-on-primary-container hover:text-white transition-colors"
+                        href="#">Student</a>
+                    <a class="block font-label-md text-on-primary-container hover:text-white transition-colors"
+                        href="#">Admissions</a>
+                    <a class="block font-label-md text-on-primary-container hover:text-white transition-colors"
+                        href="#">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        function toggleSubmenu() {
+            const submenu = document.getElementById('aboutSubmenu');
+            submenu.classList.toggle('hidden');
+        }
+    </script>
+    <!-- Hero Slider -->
+    <section class="relative h-[600px] w-full overflow-hidden">
+        <img class="absolute inset-0 w-full h-full object-cover"
+            data-alt="Wide shot of a modern school campus building with lush green lawns and students walking between classes in bright daylight"
+            src="assets/slider02.jpg" />
+        <div class="absolute inset-0 bg-black/30"></div>
+        <div class="absolute inset-0 flex items-center justify-center text-center">
+            <div class="max-w-3xl px-6">
+                <span
+                    class="bg-tertiary-fixed-dim text-primary px-4 py-1 rounded-full font-bold text-sm mb-4 inline-block">ACCREDITED
+                    EXCELLENCE</span>
+                <h2 class="font-display-lg text-white mb-6">Nurturing Leaders for a Global Tomorrow</h2>
+                <p class="font-body-lg text-white/90 mb-8">Auxilium School provides a holistic environment where
+                    academic rigor meets personal development, fostering a community of lifelong learners.</p>
+                <div class="flex justify-center gap-4">
+                    <button
+                        class="bg-secondary text-on-secondary font-bold px-8 py-3 rounded-lg hover:shadow-lg transition-all">Apply
+                        Now</button>
+                    <button
+                        class="bg-white/20 backdrop-blur-md text-white border border-white/40 font-bold px-8 py-3 rounded-lg hover:bg-white/30 transition-all">Explore
+                        Campus</button>
+                </div>
+            </div>
+        </div>
+        <!-- Navigation Dots -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3">
+            <div class="w-12 h-1.5 bg-white rounded-full"></div>
+            <div class="w-3 h-1.5 bg-white/40 rounded-full hover:bg-white/60 cursor-pointer"></div>
+            <div class="w-3 h-1.5 bg-white/40 rounded-full hover:bg-white/60 cursor-pointer"></div>
+        </div>
+    </section>
+    <!-- Flash News (Positioned immediately below Hero Slider) -->
+    <div class="bg-secondary-container py-2 overflow-hidden border-b border-on-secondary-container/10">
+        <div class="max-w-8xl mx-auto flex items-center">
+            <div
+                class="bg-secondary text-white font-bold px-4 py-0.5 rounded-r-lg text-lg z-10 flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm" data-weight="fill">campaign</span> LATEST
+            </div>
+            <div class="marquee text-lg text-on-secondary-container text-sm">
+                Applications for the academic session 2024-25 are now being accepted. | Result of the Annual Sports Meet
+                announced. | Parent-Teacher Meeting scheduled for coming Saturday. | Join us for the upcoming Annual
+                Cultural Festival.
+            </div>
+        </div>
+    </div>
+    <!-- Welcome Section -->
+    <section class="py-xl bg-primary-container text-white overflow-hidden relative">
+        <!-- Abstract Shapes -->
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-secondary-fixed/5 -skew-x-12 transform translate-x-20"></div>
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-4 relative group">
+                <div
+                    class="absolute -inset-4 border-2 border-tertiary-fixed/30 rounded-xl transition-transform group-hover:scale-105">
+                </div>
+                <img class="rounded-lg shadow-2xl relative z-10 w-[450px] aspect-[4/5] object-cover"
+                    data-alt="Portrait of a professional senior educator sitting in an academic office with bookshelves in the background, warm natural lighting"
+                    src="assets/about.jpg" />
+            </div>
+            <div class="md:col-span-8">
+                <h3 class="text-tertiary-fixed text-3xl font-headline-md mb-2">Welcome to Auxilium School Itanagar, Gohpur Tinali</h3>
+                <div class="space-y-6  text-xl text-on-primary-container font-body-lg italic">
+                    <p>"At Auxilium, we believe that education is not merely the acquisition of knowledge but the
+                        formation of character. Our mission is to guide each child toward their highest potential by
+                        providing a supportive yet challenging environment."</p>
+                    <p>"Our curriculum is designed to spark curiosity, encourage critical thinking, and foster
+                        compassion. We invite you to explore our school and see how we prepare our students to make a
+                        meaningful impact on the world."</p>
+                </div>
+                <div class="mt-8">
+                    <p class="font-headline-md text-white">Sr. Kaini Martha</p>
+                    <p class="text-on-primary-container">Headmistress, Auxilium School</p>
+                    <button class="mt-6 flex items-center gap-2 text-tertiary-fixed font-bold hover:underline">Read Full
+                        Message <span class="material-symbols-outlined">arrow_right_alt</span></button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Management Corner (Auto-sliding carousel) -->
+    <section class="py-xl bg-secondary-container overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 text-center mb-lg">
+            <h2 class="text-3xl text-on-secondary-container mb-2">Management Corner</h2>
+            <div class="w-24 h-1 bg-secondary mx-auto"></div>
+        </div>
+        <div class="relative w-full">
+            <div class="profile-track py-10 px-6">
+                <!-- Original Set -->
+                <div class="profile-card justify-items-center group w-64 mx-8 shrink-0">
+                    <div class="relative w-48 h-48 mx-auto mb-6">
+                        <div
+                            class="absolute inset-0 bg-secondary rounded-full transform group-hover:rotate-12 transition-transform shadow-lg">
+                        </div>
+                        <img class="absolute inset-1 rounded-full object-cover border-4 border-white"
+                            data-alt="Circular headshot of a professional male administrator"
+                            src="assets/sister01.png" />
+                    </div>
+                    <h4 class="font-headline-md text-primary text-lg">Dr. Robert Chen</h4>
+                    <p class="text-on-surface-variant font-label-md">Chairman</p>
+                </div>
+                <div class="profile-card justify-items-center group w-64 mx-8 shrink-0">
+                    <div class="relative w-48 h-48 mx-auto mb-6">
+                        <div
+                            class="absolute inset-0 bg-secondary rounded-full transform group-hover:rotate-12 transition-transform shadow-lg">
+                        </div>
+                        <img class="absolute inset-1 rounded-full object-cover border-4 border-white"
+                            data-alt="Circular headshot of a female education director"
+                            src="assets/sister02.png" />
+                    </div>
+                    <h4 class="font-headline-md text-primary text-lg">Ms. Sarah Jenkins</h4>
+                    <p class="text-on-surface-variant font-label-md">Director of Academics</p>
+                </div>
+                <div class="profile-card justify-items-center group w-64 mx-8 shrink-0">
+                    <div class="relative w-48 h-48 mx-auto mb-6">
+                        <div
+                            class="absolute inset-0 bg-secondary rounded-full transform group-hover:rotate-12 transition-transform shadow-lg">
+                        </div>
+                        <img class="absolute inset-1 rounded-full object-cover border-4 border-white"
+                            data-alt="Circular headshot of a male school board member"
+                            src="assets/sister03.png
+                            " />
+                    </div>
+                    <h4 class="font-headline-md text-primary text-lg">Mr. David Miller</h4>
+                    <p class="text-on-surface-variant font-label-md">Financial Advisor</p>
+                </div>
+                <div class="profile-card justify-items-center group w-64 mx-8 shrink-0">
+                    <div class="relative w-48 h-48 mx-auto mb-6">
+                        <div
+                            class="absolute inset-0 bg-secondary rounded-full transform group-hover:rotate-12 transition-transform shadow-lg">
+                        </div>
+                        <img class="absolute inset-1 rounded-full object-cover border-4 border-white"
+                            data-alt="Circular headshot of a female admissions officer"
+                            src="assets/sister04.png" />
+                    </div>
+                    <h4 class="font-headline-md text-primary text-lg">Ms. Elena Rodriguez</h4>
+                    <p class="text-on-surface-variant font-label-md">Registrar</p>
+                </div>
+                <!-- Duplicate Set for continuous loop -->
+                <div class="profile-card justify-items-center group w-64 mx-8 shrink-0">
+                    <div class="relative w-48 h-48 mx-auto mb-6">
+                        <div
+                            class="absolute inset-0 bg-secondary rounded-full transform group-hover:rotate-12 transition-transform shadow-lg">
+                        </div>
+                        <img class="absolute inset-1 rounded-full object-cover border-4 border-white"
+                            data-alt="Circular headshot of a professional male administrator"
+                            src="assets/sister05.png" />
+                    </div>
+                    <h4 class="font-headline-md text-primary text-lg">Dr. Robert Chen</h4>
+                    <p class="text-on-surface-variant font-label-md">Chairman</p>
+                </div>
+                <div class="profile-card group w-64 mx-8 shrink-0">
+                    <div class="relative w-48 h-48 mx-auto mb-6">
+                        <div
+                            class="absolute inset-0 bg-secondary rounded-full transform group-hover:rotate-12 transition-transform shadow-lg">
+                        </div>
+                        <img class="absolute inset-1 rounded-full object-cover border-4 border-white"
+                            data-alt="Circular headshot of a female education director"
+                            src="assets/sister02.png" />
+                    </div>
+                    <h4 class="font-headline-md text-primary text-lg">Ms. Sarah Jenkins</h4>
+                    <p class="text-on-surface-variant font-label-md">Director of Academics</p>
+                </div>
+                <div class="profile-card justify-items-centergroup w-64 mx-8 shrink-0">
+                    <div class="relative w-48 h-48 mx-auto mb-6">
+                        <div
+                            class="absolute inset-0 bg-secondary rounded-full transform group-hover:rotate-12 transition-transform shadow-lg">
+                        </div>
+                        <img class="absolute inset-1 rounded-full object-cover border-4 border-white"
+                            data-alt="Circular headshot of a male school board member"
+                            src="s
+                            " />
+                    </div>
+                    <h4 class="font-headline-md text-primary text-lg">Mr. David Miller</h4>
+                    <p class="text-on-surface-variant font-label-md">Financial Advisor</p>
+                </div>
+                <div class="profile-card justify-items-center group w-64 mx-8 shrink-0">
+                    <div class="relative w-48 h-48 mx-auto mb-6">
+                        <div
+                            class="absolute inset-0 bg-secondary rounded-full transform group-hover:rotate-12 transition-transform shadow-lg">
+                        </div>
+                        <img class="absolute inset-1 rounded-full object-cover border-4 border-white"
+                            data-alt="Circular headshot of a female admissions officer"
+                            src="assets/sister04.png" />
+                    </div>
+                    <h4 class="font-headline-md text-primary text-lg">Ms. Elena Rodriguez</h4>
+                    <p class="text-on-surface-variant font-label-md">Registrar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Latest News (Horizontal Scrolling Carousel) -->
+    <section class="py-xl bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-lg gap-4">
+                <div>
+                    <h2 class="text-3xl text-primary">Latest News</h2>
+                </div>
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full sm:w-auto">
+                    <div class="flex gap-2">
+                        <button
+                            class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors"
+                            onclick="document.getElementById('news-carousel').scrollBy({left: -400, behavior: 'smooth'})">
+                            <span class="material-symbols-outlined">chevron_left</span>
+                        </button>
+                        <button
+                            class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors"
+                            onclick="document.getElementById('news-carousel').scrollBy({left: 400, behavior: 'smooth'})">
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </button>
+                    </div>
+                    <button class="flex items-center gap-2 text-primary font-bold hover:gap-4 transition-all whitespace-nowrap">View All
+                        <span class="material-symbols-outlined">trending_flat</span></button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <!-- News Carousel Container -->
+                <div class="lg:col-span-3 flex gap-6 overflow-x-auto no-scrollbar snap-x pb-8" id="news-carousel">
+                    <!-- Featured News Card (Large) -->
+                    <div
+                        class="snap-start group bg-surface-container-low rounded-xl overflow-hidden flex flex-col md:flex-row shadow-sm hover:shadow-md transition-shadow min-w-full md:min-w-[700px]">
+                        <div class="w-full md:w-3/5 p-6 md:p-8 flex flex-col justify-between">
+                            <div>
+                                <span class="inline-block bg-secondary text-white text-xs font-bold px-3 py-1 rounded-full mb-3">FEATURED</span>
+                                <h3 class="font-headline-md text-xl md:text-2xl text-primary mb-3 line-clamp-3">Annual Sports Meet Concludes with Record Participation</h3>
+                                <p class="text-on-surface-variant text-sm md:text-base mb-4">Celebrating achievements and excellence in athletics with over 500 students from grades 6-12 competing across multiple disciplines.</p>
+                            </div>
+                            <div class="flex items-center gap-2 text-secondary font-bold text-sm">
+                                <span>Read More</span>
+                                <span class="material-symbols-outlined text-base">arrow_right_alt</span>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-2/5 overflow-hidden h-48 md:h-auto">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="High school students competing in a track and field race"
+                                src="assets/latestnews01.jpg" />
+                        </div>
+                    </div>
+                    <!-- News Card 2 -->
+                    <div
+                        class="snap-start group bg-white border border-outline-variant rounded-xl overflow-hidden hover:shadow-md transition-all min-w-[280px] sm:min-w-[320px]">
+                        <img class="w-full h-40 sm:h-48 object-cover"
+                            data-alt="Classroom setting with students working on tablets"
+                            src="assets/latestnews02.jpg" />
+                        <div class="p-4">
+                            <h4 class="font-headline-md text-sm md:text-base text-primary mb-2 line-clamp-2">Tech Integration in Classrooms</h4>
+                            <p class="text-xs md:text-sm text-on-surface-variant mb-3 line-clamp-2">New digital learning tools enhance student engagement and interactive learning experiences across subjects.</p>
+                            <span class="text-secondary font-bold text-xs flex items-center gap-1">Learn More <span class="material-symbols-outlined text-sm">arrow_right_alt</span></span>
+                        </div>
+                    </div>
+                    <!-- News Card 3 -->
+                    <div
+                        class="snap-start group bg-white border border-outline-variant rounded-xl overflow-hidden hover:shadow-md transition-all min-w-[280px] sm:min-w-[320px]">
+                        <img class="w-full h-40 sm:h-48 object-cover" data-alt="School choir group singing together"
+                            src="assets/latestnews03.jpg" />
+                        <div class="p-4">
+                            <h4 class="font-headline-md text-sm md:text-base text-primary mb-2 line-clamp-2">Cultural Festival Success</h4>
+                            <p class="text-xs md:text-sm text-on-surface-variant mb-3 line-clamp-2">Students showcase talent through music, dance, drama and art in our annual celebration of diversity and creativity.</p>
+                            <span class="text-secondary font-bold text-xs flex items-center gap-1">Learn More <span class="material-symbols-outlined text-sm">arrow_right_alt</span></span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Events List (Static sidebar) -->
+                <div class="bg-primary-container rounded-xl p-8 text-white h-fit">
+                    <h3 class="font-headline-md mb-6 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-tertiary-fixed">calendar_month</span> Upcoming
+                        Events
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="flex gap-4 items-start group cursor-pointer">
+                            <div
+                                class="bg-white/10 p-3 rounded-lg text-center min-w-[64px] border border-white/20 group-hover:bg-tertiary-fixed group-hover:text-primary transition-colors">
+                                <span class="block text-xl font-bold">22</span>
+                                <span class="text-[10px] uppercase font-bold">OCT</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm group-hover:text-tertiary-fixed transition-colors">
+                                    Parent-Teacher Conference</h4>
+                                <p class="text-xs text-on-primary-container mt-1">Global Hall, 09:00 AM</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start group cursor-pointer">
+                            <div
+                                class="bg-white/10 p-3 rounded-lg text-center min-w-[64px] border border-white/20 group-hover:bg-tertiary-fixed group-hover:text-primary transition-colors">
+                                <span class="block text-xl font-bold">28</span>
+                                <span class="text-[10px] uppercase font-bold">OCT</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm group-hover:text-tertiary-fixed transition-colors">Science
+                                    Exhibition Day</h4>
+                                <p class="text-xs text-on-primary-container mt-1">Science Block, Full Day</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start group cursor-pointer">
+                            <div
+                                class="bg-white/10 p-3 rounded-lg text-center min-w-[64px] border border-white/20 group-hover:bg-tertiary-fixed group-hover:text-primary transition-colors">
+                                <span class="block text-xl font-bold">05</span>
+                                <span class="text-[10px] uppercase font-bold">NOV</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm group-hover:text-tertiary-fixed transition-colors">Career
+                                    Workshop</h4>
+                                <p class="text-xs text-on-primary-container mt-1">Auditorium, 10:00 AM</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        class="w-full mt-8 border border-white/20 py-3 rounded-lg font-bold text-sm hover:bg-white/10 transition-colors">Full
+                        Calendar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-primary-container text-white pt-xl">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-12 pb-xl">
+            <!-- Brand Column -->
+            <div class="col-span-1">
+                <span class="text-white font-bold text-base sm:text-lg lg:text-xl mb-6 block">Auxilium School Itanagar</span>
+                <p class="font-body-md text-on-primary-container text-sm mb-8">Auxilium School, belonging to and managed by the Salesian Sisters of Don Bosco. Educational Society (registered under the Societies Registration Act of 1890: No.50 SR/ITA/4034).</p>
+                <div class="flex gap-4">
+                    <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors"
+                        href="#"><span class="material-symbols-outlined text-sm">social_leaderboard</span></a>
+                    <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors"
+                        href="#"><span class="material-symbols-outlined text-sm">share</span></a>
+                    <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors"
+                        href="#"><span class="material-symbols-outlined text-sm">play_circle</span></a>
+                </div>
+            </div>
+            <!-- Quick Links -->
+            <div>
+                <h4 class="font-headline-md text-base sm:text-lg lg:text-xl uppercase tracking-widest text-tertiary-fixed mb-6">Quick Links</h4>
+                <ul class="space-y-3 sm:space-y-4">
+                    <li><a class="text-on-primary-container hover:text-white hover:translate-x-1 transition-all flex items-center gap-2 text-sm"
+                            href="#"><span class="material-symbols-outlined text-xs">arrow_forward_ios</span> About
+                            Us</a></li>
+                    <li><a class="text-on-primary-container hover:text-white hover:translate-x-1 transition-all flex items-center gap-2 text-sm"
+                            href="#"><span class="material-symbols-outlined text-xs">arrow_forward_ios</span>
+                            Academics</a></li>
+                    <li><a class="text-on-primary-container hover:text-white hover:translate-x-1 transition-all flex items-center gap-2 text-sm"
+                            href="#"><span class="material-symbols-outlined text-xs">arrow_forward_ios</span>
+                            Admissions</a></li>
+                    <li><a class="text-on-primary-container hover:text-white hover:translate-x-1 transition-all flex items-center gap-2 text-sm"
+                            href="#"><span class="material-symbols-outlined text-xs">arrow_forward_ios</span> Alumni</a>
+                    </li>
+                    <li><a class="text-on-primary-container hover:text-white hover:translate-x-1 transition-all flex items-center gap-2 text-sm"
+                            href="#"><span class="material-symbols-outlined text-xs">arrow_forward_ios</span>
+                            Careers</a></li>
+                </ul>
+            </div>
+            <!-- Help & Support -->
+            <div>
+                <h4 class="font-headline-md text-base sm:text-lg lg:text-xl uppercase tracking-widest text-tertiary-fixed mb-6">Support</h4>
+                <ul class="space-y-3 sm:space-y-4">
+                    <li><a class="text-on-primary-container hover:text-white hover:translate-x-1 transition-all flex items-center gap-2 text-sm"
+                            href="#"><span class="material-symbols-outlined text-xs">arrow_forward_ios</span> Privacy
+                            Policy</a></li>
+                    <li><a class="text-on-primary-container hover:text-white hover:translate-x-1 transition-all flex items-center gap-2 text-sm"
+                            href="#"><span class="material-symbols-outlined text-xs">arrow_forward_ios</span> Terms of
+                            Service</a></li>
+                    <li><a class="text-on-primary-container hover:text-white hover:translate-x-1 transition-all flex items-center gap-2 text-sm"
+                            href="#"><span class="material-symbols-outlined text-xs">arrow_forward_ios</span>
+                            Sitemap</a></li>
+                    <li><a class="text-on-primary-container hover:text-white hover:translate-x-1 transition-all flex items-center gap-2 text-sm"
+                            href="#"><span class="material-symbols-outlined text-xs">arrow_forward_ios</span> FAQ</a>
+                    </li>
+                    <li><a class="text-on-primary-container hover:text-white hover:translate-x-1 transition-all flex items-center gap-2 text-sm"
+                            href="#"><span class="material-symbols-outlined text-xs">arrow_forward_ios</span> Portal
+                            Login</a></li>
+                </ul>
+            </div>
+            <!-- Contact -->
+            <div>
+                <h4 class="font-headline-md text-base sm:text-lg lg:text-xl uppercase tracking-widest text-tertiary-fixed mb-6">Contact Us</h4>
+                <div class="space-y-4 text-on-primary-container">
+                    <p class="flex items-start gap-3 text-sm">
+                        <span class="material-symbols-outlined text-tertiary-fixed text-lg flex-shrink-0">location_on</span>
+                        <span>Auxilium School, Gohpur Tinali, Sangloputung Area</span>
+                    </p>
+                    <p class="flex items-center gap-3 text-sm">
+                        <span class="material-symbols-outlined text-tertiary-fixed text-lg flex-shrink-0">call</span>
+                        <a href="tel:8787725467" class="hover:text-white transition-colors">8787725467 / 9612014749</a>
+                    </p>
+                    <p class="flex items-start gap-3 text-sm">
+                        <span class="material-symbols-outlined text-tertiary-fixed text-lg flex-shrink-0">mail</span>
+                        <a href="mailto:auxiliumitanagar@gmail.com" class="hover:text-white transition-colors break-words min-w-0">auxiliumitanagar@gmail.com</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- Copyright Bar -->
+        <div class="border-t border-white/10 py-6">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs sm:text-sm lg:text-base font-label-md text-on-primary-container">
+                <p>@2026 Auxilium School, Itanagar. All rights reserved.</p>
+                <div class="flex gap-2 sm:gap-4 lg:gap-8 text-xs sm:text-sm">
+                    <span>Design by <a href="https://boscosofttech.com/" target="_blank" class="hover:text-white transition-colors">boscosoft</a></span>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
